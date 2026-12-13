@@ -2,9 +2,9 @@
 // Sau này muốn đăng video mới, bạn chỉ cần copy một khối {...} và thêm vào danh sách bên dưới.
 
 const SITE_CONFIG = {
-  siteName: "Kho Video Hay & Kiến Thức",
-  siteDesc: "Tổng hợp video chia sẻ kiến thức, hướng dẫn chi tiết và đánh giá chuyên sâu.",
-  contactEmail: "emailcuaban@gmail.com"
+  siteName: "Kho Video Hoạt Hình VietSub.",
+  siteDesc: "Tại Đây Bạn Có Thể Xem Video Miễn Phí và Trơn Tru.",
+  contactEmail: "duynekk111@gmail.com"
 };
 
 const VIDEOS = [
