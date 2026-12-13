@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Video Hay & Kiến Thức</title>
+  <meta name="description" content="Tổng hợp video chia sẻ kiến thức, giải trí, hướng dẫn chi tiết và đánh giá chuyên sâu." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+
+  <!-- KHI ĐƯỢC GOOGLE ADSENSE DUYỆT, BẠN DÁN THẺ <script async src="https://pagead2.googlesyndication.com/..."> VÀO ĐÂY -->
+</head>
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
+
+  <!-- HEADER -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 text-lg md:text-xl font-bold text-blue-600 dark:text-blue-400">
+        ▶ <span id="brandName">Kho Video Hay</span>
+      </a>
+
+      <div class="flex-1 max-w-md flex items-center gap-2">
+        <input id="searchInput" type="text" placeholder="Tìm kiếm video hoặc bài viết..."
+          class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+
+      <div class="flex items-center gap-2 text-sm">
+        <a href="privacy.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Giới thiệu & Chính sách</a>
+        <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:opacity-80 font-medium">
+          🌓
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-1 space-y-6">
+
+    <!-- VỊ TRÍ QUẢNG CÁO ADSENSE TOP (Banner ngang 728x90 hoặc Responsive) -->
+    <div class="w-full min-h-[90px] rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 flex items-center justify-center text-xs text-slate-400">
+      <!-- Dán mã AdSense đơn vị Quảng cáo 1 vào đây -->
+      [ Vị trí Quảng Cáo Top Banner ]
+    </div>
+
+    <!-- KHU VỰC PHÁT VIDEO & BÀI VIẾT CHI TIẾT -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Cột trái (2/3): Player + Bài viết -->
+      <div class="lg:col-span-2 space-y-5">
+        <div class="bg-black rounded-2xl overflow-hidden shadow-lg aspect-video">
+          <iframe id="ytPlayer" class="w-full h-full" src="" title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+
+        <article class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span id="activeCategory" class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold"></span>
+            <span id="activeDate"></span>
+            <span id="activeDuration"></span>
+          </div>
+
+          <h1 id="activeTitle" class="text-xl md:text-2xl font-bold leading-snug"></h1>
+
+          <!-- Quảng cáo trong bài viết (In-Article AdSense) -->
+          <div class="w-full min-h-[90px] rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs text-slate-400">
+            [ Vị trí Quảng Cáo Trong Bài Viết ]
+          </div>
+
+          <div id="activeArticle" class="space-y-3 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px]"></div>
+        </article>
+      </div>
+
+      <!-- Cột phải (1/3): Quảng cáo Sidebar + Danh sách phát -->
+      <aside class="space-y-5">
+        <div class="w-full min-h-[250px] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 flex items-center justify-center text-xs text-slate-400">
+          <!-- Dán mã AdSense 300x250 vào đây -->
+          [ Vị trí Quảng Cáo Sidebar 300x250 ]
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
+          <h2 class="font-bold text-base mb-3">📌 Chuyên mục</h2>
+          <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- DANH SÁCH TẤT CẢ VIDEO -->
+    <section class="space-y-4 pt-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg md:text-xl font-bold">🎬 Danh sách Video nổi bật</h2>
+        <span id="videoCount" class="text-sm text-slate-500"></span>
+      </div>
+      <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© 2026 <span id="footerBrand">Kho Video Hay</span>. Mọi quyền được bảo lưu.</p>
+      <div class="flex gap-4">
+        <a href="privacy.html#about" class="hover:text-blue-600">Giới thiệu</a>
+        <a href="privacy.html#privacy" class="hover:text-blue-600">Chính sách bảo mật</a>
+        <a href="privacy.html#terms" class="hover:text-blue-600">Điều khoản sử dụng</a>
+        <a href="privacy.html#contact" class="hover:text-blue-600">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="videos.js"></script>
+  <script>
+    let currentCategory = "Tất cả";
+    let currentSearch = "";
+    let activeVideoId = "";
+
+    function extractYouTubeId(input) {
+      const str = (input || "").trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+      const match = str.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : "";
+    }
+
+    const ALL_ITEMS = VIDEOS.map((v, idx) => ({
+      ...v,
+      id: extractYouTubeId(v.url),
+      index: idx
+    })).filter(v => v.id);
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    }
+
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+
+    function selectVideo(videoId, scrollToTop = false) {
+      const item = ALL_ITEMS.find(v => v.id === videoId) || ALL_ITEMS[0];
+      if (!item) return;
+
+      activeVideoId = item.id;
+      document.getElementById("ytPlayer").src = `https://www.youtube.com/embed/${item.id}?rel=0`;
+      document.getElementById("activeCategory").textContent = item.category;
+      document.getElementById("activeDate").textContent = `📅 ${item.date}`;
+      document.getElementById("activeDuration").textContent = `⏱ ${item.duration}`;
+      document.getElementById("activeTitle").textContent = item.title;
+      document.title = `${item.title} - ${SITE_CONFIG.siteName}`;
+
+      const articleEl = document.getElementById("activeArticle");
+      articleEl.innerHTML = "";
+      (item.article || "").split(/\n\s*\n/).forEach(para => {
+        if (para.trim()) {
+          const p = document.createElement("p");
+          p.textContent = para.trim();
+          articleEl.appendChild(p);
+        }
+      });
+
+      const url = new URL(window.location);
+      url.searchParams.set("v", item.id);
+      window.history.replaceState({}, "", url);
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      renderGrid();
+    }
+
+    function renderCategories() {
+      const cats = ["Tất cả", ...new Set(ALL_ITEMS.map(v => v.category))];
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        const isActive = cat === currentCategory;
+        btn.className = isActive
+          ? "px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold"
+          : "px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium";
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentCategory = cat;
+          renderCategories();
+          renderGrid();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("videoGrid");
+      const filtered = ALL_ITEMS.filter(v => {
+        const matchCat = currentCategory === "Tất cả" || v.category === currentCategory;
+        const q = currentSearch.toLowerCase();
+        const matchSearch = !q || v.title.toLowerCase().includes(q) || (v.article || "").toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("videoCount").textContent = `${filtered.length} video`;
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-center text-slate-500 py-8">Không tìm thấy video phù hợp.</p>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isPlaying = item.id === activeVideoId;
+        const card = document.createElement("div");
+        card.className = `cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border transition hover:shadow-md ${
+          isPlaying ? "border-blue-500 ring-2 ring-blue-500/30" : "border-slate-200 dark:border-slate-800"
+        }`;
+        card.onclick = () => selectVideo(item.id, true);
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "relative aspect-video bg-slate-200 dark:bg-slate-800 overflow-hidden";
+
+        const img = document.createElement("img");
+        img.src = `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.className = "w-full h-full object-cover group-hover:scale-105 transition duration-300";
+
+        const badge = document.createElement("span");
+        badge.className = "absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-white text-[11px] font-semibold";
+        badge.textContent = isPlaying ? "▶ Đang phát" : item.duration;
+
+        thumbWrap.appendChild(img);
+        thumbWrap.appendChild(badge);
+
+        const body = document.createElement("div");
+        body.className = "p-4 space-y-1.5";
+
+        const cat = document.createElement("span");
+        cat.className = "text-[11px] font-semibold text-blue-600 dark:text-blue-400";
+        cat.textContent = `${item.category} • ${item.date}`;
+
+        const title = document.createElement("h3");
+        title.className = "font-bold text-sm line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400";
+        title.textContent = item.title;
+
+        body.appendChild(cat);
+        body.appendChild(title);
+        card.appendChild(thumbWrap);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("brandName").textContent = SITE_CONFIG.siteName;
+    document.getElementById("footerBrand").textContent = SITE_CONFIG.siteName;
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      currentSearch = e.target.value.trim();
+      renderGrid();
+    });
+
+    renderCategories();
+    const urlParams = new URLSearchParams(window.location.search);
+    selectVideo(urlParams.get("v") || (ALL_ITEMS[0] && ALL_ITEMS[0].id), false);
+  </script>
+</body>
+</html>

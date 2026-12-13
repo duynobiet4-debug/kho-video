@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới thiệu & Chính sách bảo mật</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-blue-600">← Quay lại Trang chủ</a>
+      <span class="text-sm text-slate-500">Thông tin pháp lý</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+    <section id="about" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+      <h1 class="text-2xl font-bold">Giới thiệu (About Us)</h1>
+      <p class="text-sm leading-relaxed text-slate-600">
+        Trang web này được xây dựng nhằm tổng hợp, chọn lọc những video hữu ích từ YouTube kèm theo bài viết phân tích, tóm tắt và hướng dẫn chi tiết giúp người xem tiếp cận nội dung nhanh chóng và dễ hiểu hơn.
+      </p>
+    </section>
+
+    <section id="privacy" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-xl font-bold">Chính sách bảo mật (Privacy Policy)</h2>
+      <p class="text-sm leading-relaxed text-slate-600">
+        • <strong>Thu thập thông tin:</strong> Chúng tôi không yêu cầu đăng ký tài khoản và không lưu trữ thông tin cá nhân của người truy cập trên máy chủ.
+      </p>
+      <p class="text-sm leading-relaxed text-slate-600">
+        • <strong>Google AdSense & Cookie:</strong> Trang web có thể sử dụng Google AdSense để hiển thị quảng cáo. Google sử dụng cookie (bao gồm cookie DoubleClick) để phân phối quảng cáo dựa trên lượt truy cập trước đây của người dùng. Bạn có thể tắt quảng cáo được cá nhân hóa trong phần <a href="https://adssettings.google.com" target="_blank" class="text-blue-600 underline">Cài đặt quảng cáo của Google</a>.
+      </p>
+      <p class="text-sm leading-relaxed text-slate-600">
+        • <strong>Nội dung nhúng từ YouTube:</strong> Các video trên trang được nhúng trực tiếp từ YouTube theo điều khoản dịch vụ chuẩn của YouTube.
+      </p>
+    </section>
+
+    <section id="terms" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-xl font-bold">Điều khoản sử dụng (Terms of Service)</h2>
+      <p class="text-sm leading-relaxed text-slate-600">
+        Mọi bản quyền video thuộc về tác giả gốc trên nền tảng YouTube. Chúng tôi chỉ thực hiện nhúng trình phát công khai (Embed) kết hợp bài viết đánh giá, bình luận phi thương mại và không lưu trữ tệp video trên máy chủ.
+      </p>
+    </section>
+
+    <section id="contact" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-xl font-bold">Liên hệ (Contact)</h2>
+      <p class="text-sm leading-relaxed text-slate-600">
+        Mọi góp ý, báo lỗi hoặc yêu cầu gỡ bỏ nội dung liên quan đến bản quyền, vui lòng liên hệ qua email: <strong id="contactEmail"></strong>
+      </p>
+    </section>
+  </main>
+
+  <script src="videos.js"></script>
+  <script>
+    document.getElementById("contactEmail").textContent = SITE_CONFIG.contactEmail;
+  </script>
+</body>
+</html>
